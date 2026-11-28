@@ -352,7 +352,8 @@ const PRED_MAX = 9500;           // and never past this
 const SHIFT_DASH = { cdash: 1, ldash: 1, adash: 1, gdash: 1, rdash: 1, hdash: 1 };   // dashes whose u_shift _tachTick sends
 const PULL_LOW = 0.2, PULL_RESET_MS = 4000, PULL_SHOW = 0.3;   // Vetro's peak boost: bar under which a pull ends, ms, bar to show from
 const REV_PEAK_DROP = 0.06, REV_PEAK_HOLD = 400, REV_PEAK_FADE = 1000, REV_PEAK_MIN = 0.45;   // Vetro's lit ladder: its peak mark
-const HEXA_PEAK_HOLD = 2500;     // ms: Hexa's peak mark stays this long after a pull before it fades
+const HEXA_PEAK_HOLD = 2500;
+const GLIDE_MS = 50;             // ms between the needle's animations ("Smooth needle (Apex)", _glide)     // ms: Hexa's peak mark stays this long after a pull before it fades
 const TUNE_STALE_MS = 6000, TUNE_RAIL_MAX = 35, TUNE_TIMEOUT_MS = 600, TUNE_RETRY_MS = 5000;   // Vetro's Tuning tiles: a reading older than this shows none; the rail's scale, MPa
 const TACH_MS = 16;              // ~60 Hz: the rev counter's needle / band alone (_tachTick), the display's own frame rate
 const TEXT_MS = 200;             // text re-draws at most 5 times a second (what BMW's own readouts do)
@@ -3205,8 +3206,13 @@ class HudApp {
             if (x.sheet || !x.ref) return;
             const u = this._tachUniform(x);
             if (!u) return;
-            const k = x.w.type === 'hdash' ? u[1].join(',') : u[1][3];
-            if (k !== x.lastTach) { x.lastTach = k; x.c.uniform(x.ref, u[0], u[1]); }
+            // Apex with "Smooth needle (Apex)": the revs go as short animations the renderer plays itself (_glide)
+            if (x.w.type === 'cdash' && this.setting('apexGlide') === true) this._glide(x, u, now);
+            else {
+                if (x.glide) { if (x.glide.anim) x.c.stop(x.ref, x.glide.anim); x.glide = null; x.lastTach = null; }
+                const k = x.w.type === 'hdash' ? u[1].join(',') : u[1][3];
+                if (k !== x.lastTach) { x.lastTach = k; x.c.uniform(x.ref, u[0], u[1]); }
+            }
             // Vetro's lit ladder: the revs' peak after a pull, held a moment, then fading out
             if (x.w.type === 'rdash' && this.setting('vetroRev') === 'ladder') {
                 const pv = this._revPeak(now, u[1][3]), pk = pv.join(',');
@@ -3219,6 +3225,27 @@ class HudApp {
                 if (sk !== x.lastShift) { x.lastShift = sk; x.c.uniform(x.ref, 'u_shift', sh); }
             }
         });
+    }
+
+    /**
+     * "Smooth needle (Apex)" (0.30.0, after cluster-render's animations, PROTOCOL.md "Animations"): instead of the revs
+     * every frame, every GLIDE_MS a short animation of the rev uniform from where the needle is now to where the revs are
+     * heading (the display value carried on by its own slope for GLIDE_MS), which the renderer plays at its own frame rate;
+     * the same animation number each time, so each replaces the last where it is. About 20 messages a second, not 60.
+     */
+    _glide(x, u, now) {
+        const v = u[1][3], A = u[1];
+        const G = x.glide || (x.glide = { anim: 0, from: v, to: v, t0: now, dur: 1, lastV: v, lastT: now, sent: 0 });
+        if (now - G.sent < GLIDE_MS) return;
+        const cur = G.from + (G.to - G.from) * Math.min(1, (now - G.t0) / G.dur);
+        const slope = (v - G.lastV) / Math.max(1, now - G.lastT);
+        G.lastV = v; G.lastT = now; G.sent = now;
+        const to = Math.max(0, Math.min(1, v + slope * GLIDE_MS));
+        if (G.anim && Math.abs(to - cur) < 0.0005 && Math.abs(to - G.to) < 0.0005) return;     // standing still: nothing
+        const q = (n) => Math.round(n * 10000) / 10000, dur = GLIDE_MS + 10;
+        G.anim = x.c.animate(x.ref, { property: 'uniform', name: u[0], anim: G.anim,
+            keys: [[0, A[0], A[1], A[2], q(cur)], [dur, A[0], A[1], A[2], q(to)]] }) || G.anim;
+        G.from = cur; G.to = to; G.t0 = now; G.dur = dur;
     }
 
     /** A dash effect's rev uniform: [name, vec4 with the revs' fraction of its scale last], or null. */

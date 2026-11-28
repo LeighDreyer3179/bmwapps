@@ -33,6 +33,8 @@ A needle dash in a mid-engine supercar style, on a carbon backdrop with a muted 
 
 Apex has no map window; with "Show Waze map inside the theme" on, Waze stays in its usual place. The layout is made by `tools/gen_apex.py`.
 
+- **Smooth needle (Apex, test)** (Settings, off by default): the cluster's renderer moves Apex's needle itself, from short animations the app sends about 20 times a second (cluster-render's animations), instead of the app sending the needle's place every frame. Fewer messages, and the needle keeps gliding when the app is busy. Not yet tested on a car: if the needle stalls or the cluster blanks, turn it off.
+
 ### Veloce
 
 An Italian supercar style dash on a dark hex-cell backdrop.

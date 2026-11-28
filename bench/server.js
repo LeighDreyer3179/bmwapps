@@ -115,6 +115,30 @@ function helloMsg() {
         geometry: { HOOD: visible.HOOD, BELT: visible.BELT, HUD_WINDOW: visible.HUD_WINDOW, HUD_BMW: visible.HUD_BMW, CAMERA: visible.CAMERA } };
 }
 let sceneTimer = null;
+/* Uniform animations (PROTOCOL.md "Animations"), played here at 30 a second as the renderer would. */
+setInterval(() => {
+    const now = Date.now();
+    let any = false;
+    layers.forEach((l) => {
+        if (!l.anims) return;
+        Object.keys(l.anims).forEach((id) => {
+            const a = l.anims[id], K = a.keys, last = K[K.length - 1][0];
+            let t = now - a.start;
+            if (a.loop && last > 0) t %= last;
+            let v = K[K.length - 1].slice(1);
+            for (let i = 1; i < K.length; i++) {
+                if (t <= K[i][0]) {
+                    const f = (t - K[i - 1][0]) / Math.max(1e-6, K[i][0] - K[i - 1][0]);
+                    v = K[i].slice(1).map((x, j) => K[i - 1][j + 1] + (x - K[i - 1][j + 1]) * Math.max(0, Math.min(1, f)));
+                    break;
+                }
+            }
+            l.uniforms[a.name] = { v, type: null };
+            any = true;
+        });
+    });
+    if (any) sceneChanged();
+}, 33);
 function sceneChanged() {
     if (sceneTimer) return;
     sceneTimer = setTimeout(() => { sceneTimer = null; send({ t: 'scene', layers: sceneMeta(), pixels: pixelBytes() }); }, 16);
@@ -349,6 +373,20 @@ const renderServer = net.createServer((sock) => {
                 const assets = layers.size - layerCount();
                 writeEv(sock, { ev: 'status', text: 'bench: ' + layerCount() + ' layers' + (assets ? ' and ' + assets + ' asset' + (assets > 1 ? 's' : '') : '') + ' on ' + conns + ' connection(s), layer cap ' + (layerCap || 'off') + ', ' + overCap() + ' over it, pixel memory ' + mib(pixelBytes()) + ' of ' + (PIXEL_BYTES ? mib(PIXEL_BYTES) : 'unlimited') });
                 return;
+            case 'animate': {
+                // PROTOCOL.md "Animations": the bench plays uniform animations itself (animTick), as the renderer
+                // does; the same number again replaces one where it is; other properties are taken and not drawn
+                if (!l) return refuse('animate', m.ref, 'no such layer');
+                const keys = String(m.keys || '').trim().split(/\s+/).map((k) => { const [t, v] = k.split(':'); return [Number(t)].concat(String(v).split(',').map(Number)); });
+                if (!keys.length || keys.some((k) => k.some((n) => !isFinite(n)))) return refuse('animate', m.ref, 'bad keys "' + m.keys + '"');
+                l.anims = l.anims || {};
+                if (m.property === 'uniform' && m.name) l.anims[m.anim] = { name: m.name, keys, loop: !!m.loop, start: Date.now() };
+                return;
+            }
+            case 'stop': {
+                if (l && l.anims) delete l.anims[m.anim];
+                return;
+            }
             default:
                 bad('op "' + m.op + '" not handled by the bench');
         }

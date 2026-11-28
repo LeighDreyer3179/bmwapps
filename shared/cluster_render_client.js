@@ -443,14 +443,16 @@ class ClusterRender extends EventEmitter {
 
     /* opts: part, property ('rotate', 'translate', 'scale', 'uniform'),
      * name (the uniform's), keys ("t:v[,v,v] ..." or [[t, v...], ...], t in
-     * ms), loop, interp ('linear', 'step'). Returns the animation's number,
+     * ms), loop, interp ('linear', 'step'), anim (a number to replace). Returns the animation's number,
      * 0 when refused here. */
     animate(ref, opts) {
         const l = this.layers.get(ref);
         if (!l || !opts.property || !opts.keys) return 0;
         const keys = typeof opts.keys === 'string' ? opts.keys
             : opts.keys.map((k) => k[0] + ':' + k.slice(1).join(',')).join(' ');
-        const anim = l.nextAnim++;
+        // opts.anim: that number again, replacing it where it is (a needle sent on to a new value; bimmer-lab, Nov 28 2026)
+        const anim = opts.anim > 0 ? opts.anim : l.nextAnim++;
+        if (anim >= l.nextAnim) l.nextAnim = anim + 1;
         const m = { op: 'animate', ref: ref, anim: anim, property: opts.property, keys: keys,
             loop: flag(opts.loop), interp: opts.interp || 'linear' };
         if (opts.part) m.part = opts.part;
