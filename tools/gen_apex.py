@@ -228,8 +228,8 @@ def build():
     ]
     # --- right: the G-meter's header and readouts ---------------------------------------------------------------
     widgets += [
-        text('perf', RX0, 140 + HEAD_DY, RX1 - RX0, HEAD_H, 'Performance', 'a_head', 'fg', conn=1, toggle=PERF),
-        text('tyre_head', RX0, 140 + HEAD_DY, RX1 - RX0, HEAD_H, 'Tires', 'a_head', 'fg', conn=1, toggle=TYRES),
+        text('perf', RX0, 140 + HEAD_DY, RX1 - RX0, HEAD_H, 'Performance', 'a_head', 'accent', conn=1, toggle=PERF),
+        text('tyre_head', RX0, 140 + HEAD_DY, RX1 - RX0, HEAD_H, 'Tires', 'a_head', 'accent', conn=1, toggle=TYRES),
         text('g_vals', 1370, 506, 460, 42, '{{gSide}}    {{gFwd}}', 'v_title', 'fg', conn=1, toggle=PERF),
     ]
     # --- right, the third choice: horsepower and torque, as the left side's blocks, over % of the engine's peak ---------
@@ -248,7 +248,7 @@ def build():
         widgets += [
             text('tp_' + pos, end - 140, ty + 7 - 40, 140, 38, '{{tyreP:%s}}' % pos, 'a_tp', 'fg', 'right', conn=1, toggle=TYRES),
             text('tpu_' + pos, end + 6, ty - 28, 50, 32, '{{u:pressure}}', 'm_tiny', 'fg', 'left', conn=1, toggle=TYRES),
-            text('tt_' + pos, end - 140, ty + 10, 190, 30, '{{tyreT:%s}} {{u:temp}}' % pos, 'r_label', 'dim', 'right', conn=1,
+            text('tt_' + pos, end - 140, ty + 10, 190, 30, '{{tyreT:%s}} {{u:temp}}' % pos, 'r_label', 'faint', 'right', conn=1,
                  toggle=TYRES),
         ]
     # --- the bottom strip: clock, range, outside temperature; BMW's gear letter left uncovered ------------------

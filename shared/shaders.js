@@ -1819,10 +1819,8 @@ float segd(vec2 p, vec2 a, vec2 b) {
     float h = clamp(dot(p - a, ba) / max(dot(ba, ba), 0.001), 0.0, 1.0);
     return length(p - a - ba * h);
 }
-vec3 zoneCol(float f) {   // amber at the zone's start, through orange, to red at the red line
-    float t = clamp((f - u_zone.x) / max(u_zone.y - u_zone.x, 0.001), 0.0, 1.0);
-    vec3 orange = vec3(0.97, 0.45, 0.08);
-    return t < 0.5 ? mix(AMBER, orange, t * 2.0) : mix(orange, RED, (t - 0.5) * 2.0);
+vec3 zoneCol(float f) {   // amber up to the red line, red past it: two clean bands (Nov 28 2026, was a blend)
+    return f < u_zone.y ? vec3(0.96, 0.6, 0.08) : RED;
 }
 
 void main() {
@@ -1866,15 +1864,19 @@ void main() {
     c *= 1.0 - 0.85 * (1.0 - smoothstep(R + 6.0, R + (u_bgStyle > 0.5 ? 60.0 : 50.0), length(d - vec2(0.0, 14.0))));
     c = put(c, mix(vec3(0.0), vec3(0.035, 0.036, 0.04), smoothstep(R * 0.3, R, r)), cov(r - R - 8.0));
     {   // the thin bezel: all round, or while the map shows only along the band (0 to the top of the scale)
-        float bz = cov(abs(r - R - 8.0) - 1.2);
+        // a rounded metal ring lit from above (its crown brightest at the top), dark just inside and outside it
+        float bz = cov(abs(r - R - 6.0) - 5.0);
         if (u_mapHole.z > 0.0) bz *= step(mod(degrees(atan(d.y, d.x)) - u_tachA.x + 720.0, 360.0), u_tachA.y);
-        c = put(c, vec3(0.45, 0.46, 0.5), bz);
+        float crown = sin(clamp((r - R - 1.0) / 10.0, 0.0, 1.0) * 3.14159), up = clamp(-d.y / R, 0.0, 1.0);
+        c = put(c, vec3(0.92, 0.93, 0.96) * (0.14 + 0.4 * crown + 0.3 * up * crown), bz);
     }
     if (u_glow.w > 0.0 && r > R * 0.5 - 1.0) {
         float gl = 1.0 - smoothstep(R * 0.5, R * 0.86, r);
         c += u_glow.rgb * u_glow.w * gl * gl;
     }
     c = put(c, vec3(0.14, 0.14, 0.16), cov(abs(r - R * 0.5) - 0.8));
+    // a faint glass sheen across the face, from the top left (not over the map)
+    if (u_mapHole.z <= 0.0) c += vec3(0.07) * exp(-pow((d.x + d.y + 0.55 * R) / (0.25 * R), 2.0)) * step(r, R - u_tach.w);
     if (r > R * 0.55 && r < R + 4.0) {
         float rel = mod(degrees(atan(d.y, d.x)) - u_tachA.x + 720.0, 360.0);
         float f = rel / u_tachA.y;
@@ -1884,12 +1886,19 @@ void main() {
         vec3 z = zoneCol(f);
         bool inZone = f >= u_zone.x;
         vec3 off = inZone ? z * 0.35 : TRACK;
-        vec3 lit = inZone ? z : mix(vec3(0.46, 0.47, 0.5), vec3(0.62, 0.63, 0.66), f);
-        vec3 bc = f <= u_tachA.w ? lit : off;
+        // lit: white at 0 warming to a pale amber at the revs, lighter toward the rim
+        float tw = clamp(f / max(u_tachA.w, 0.02), 0.0, 1.0);
+        vec3 lit = inZone ? z : mix(vec3(0.82, 0.84, 0.88), vec3(1.0, 0.86, 0.66), tw * tw);
+        vec3 bc = (f <= u_tachA.w ? lit : off) * (0.82 + 0.25 * clamp((r - R + B) / B, 0.0, 1.0));
         // the shift light: the band reddens over the count-in, then the whole band flashes bright red
         bc = mix(bc, vec3(0.75, 0.08, 0.07), u_shift.x * 0.45 * step(u_shift.y, 0.5));
         bc = mix(bc, vec3(1.0, 0.13, 0.1), u_shift.y);
         c = put(c, bc, band);
+        // the zone's inner lip, the band's soft shadow on the face, the glow round the lit band's tip
+        c = put(c, zoneCol(f), cov(abs(r - (R - B) - 1.0) - 0.9) * on * (inZone ? 0.8 : 0.0));
+        c *= 1.0 - 0.5 * clamp(1.0 - (R - B - r) / 16.0, 0.0, 1.0) * step(r, R - B);
+        float tipd = abs(radians(rel - u_tachA.y * u_tachA.w)) * r;
+        c += vec3(1.0, 0.78, 0.55) * exp(-tipd / 18.0) * exp(-abs(r - R + B * 0.5) / 26.0) * 0.45 * step(0.02, u_tachA.w) * on;
         // marks: a long one every 1000, a short one every 500, red / amber in the zone
         float per = u_tachA.y / u_tachA.z;
         float m1 = abs(radians(mod(rel + per * 0.5, per) - per * 0.5)) * r;
@@ -1902,11 +1911,16 @@ void main() {
     {
         float a = radians(u_tachA.x + u_tachA.y * u_tachA.w);
         vec2 dir2 = vec2(cos(a), sin(a));
-        float nd = segd(p, u_tach.xy + dir2 * R * 0.56, u_tach.xy + dir2 * (R - 2.0));
-        float along = clamp(dot(d, dir2) / R, 0.0, 1.0);
-        float wdt = mix(2.0, 3.6, along);
-        c = put(c, RED * 0.6, clamp(1.0 - (nd - wdt) / 9.0, 0.0, 1.0) * 0.45);
+        float nd = segd(p, u_tach.xy + dir2 * R * 0.56, u_tach.xy + dir2 * (R + 2.0));
+        float along = clamp((dot(d, dir2) / R - 0.56) / 0.44, 0.0, 1.0);
+        float wdt = mix(1.2, 4.2, along);                 // a blade, thin at its root, widest over the band
+        c += RED * exp(-max(nd - wdt, 0.0) / 9.0) * 0.55 * (1.0 - cov(nd - wdt));
         c = put(c, mix(RED, vec3(1.0, 0.55, 0.5), 0.25), cov(nd - wdt));
+        c = put(c, vec3(1.0, 0.8, 0.76), cov(nd - 0.6) * along * 0.7);          // a bright core
+        // a short glowing tail along the band behind it
+        float relN = mod(degrees(atan(d.y, d.x)) - u_tachA.x + 720.0, 360.0) - u_tachA.y * u_tachA.w;
+        float tail = smoothstep(-14.0, 0.0, relN) * step(relN, 0.0) * cov(-min(r - (R - B), R - r) - 4.0);
+        c += vec3(1.0, 0.3, 0.22) * tail * 0.35;
     }
     // the line bars: track, red end zone, white fill to the value, a marker
     for (int i = 0; i < 8; i++) {
@@ -1958,7 +1972,8 @@ void main() {
             vec2 tc = cc + vec2(sx * (hb.x + 3.0), sy * hb.y * 0.6);
             float td = rboxd(p, tc, vec2(8.0, 22.0), 6.0);
             vec3 tcol = st > 1.5 ? vec3(0.86, 0.16, 0.16) : st > 0.5 ? vec3(0.22, 0.72, 0.36) : vec3(0.3, 0.3, 0.33);
-            c = put(c, tcol, cov(td));
+            c += tcol * exp(-abs(td) / 5.0) * 0.45;              // a glowing outline, not a solid block
+            c = put(c, min(tcol * 1.25, vec3(1.0)), cov(abs(td) - 1.2));
         }
     }
     // rule lines
