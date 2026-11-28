@@ -346,7 +346,7 @@ const SHEET_AREA_FRAC = 4;       // the first sheet size limit: 1/4 of the targe
 const TICK_MS = 50;              // 20 Hz: shift bar and gauges
 const PRED_LEAD = 120;           // "Predictive" tach: ms at most it runs on past the last reading (the car sends ~10 a second)
 const PRED_AHEAD = 500;          // rpm at most it runs ahead of the last reading (so a sudden turn overshoots little)
-const PRED_FLOOR = 800;          // falling, never below this (or the reading, if lower): no dip under idle on a lift-off
+const PRED_FLOOR = 800;          // never below this (or the reading, if lower); falling revs are not run ahead (0.30.2)
 const PRED_SLOPE = 30;           // rpm per ms it runs on at most (an M4 free-revving is ~15)
 const PRED_MAX = 9500;           // and never past this
 const SHIFT_DASH = { cdash: 1, ldash: 1, adash: 1, gdash: 1, rdash: 1, hdash: 1 };   // dashes whose u_shift _tachTick sends
@@ -3335,7 +3335,9 @@ class HudApp {
                 P.gap = Math.min(Math.max(gap, 40), PRED_LEAD);
                 P.mark = mark; P.raw = raw; P.t = now;
             }
-            const ahead = Math.max(-PRED_AHEAD, Math.min(PRED_AHEAD, P.slope * Math.min(now - P.t, P.gap)));
+            // only rising revs run ahead (0.30.2): falling, the needle follows the readings and never goes past them, so an
+            // upshift or a lift-off doesn't drop it below where the revs bottom out (it then bounced back up)
+            const ahead = Math.max(0, Math.min(PRED_AHEAD, P.slope * Math.min(now - P.t, P.gap)));
             const target = Math.min(PRED_MAX, Math.max(Math.min(P.raw, PRED_FLOOR), P.raw + ahead));
             const kp = dt ? 1 - Math.exp(-dt / 20) : 1;
             this.rpmF = isNum(this.rpmF) ? this.rpmF + (target - this.rpmF) * kp : target;
