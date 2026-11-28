@@ -90,20 +90,23 @@ def build(fonts):
     # --- the left gauges: icon, label, value (right-aligned: its unit right after it)
     rows = [  # key, icon, label, value, unit, icon x, label x / y, value right x / y, unit x, cyan unit
         ('boost', 'turbo', 'BOOST', '{{boost}}', '{{u:boostLc}}', 168, 214, 316, 300, 350, 320, True),
+        # "Show boost" off: the oil pressure in boost's panel (intake has its own); text and icon only, the backdrop as is
+        ('oilP', 'gauge', 'OIL PRESS', '{{oilP}}', '{{u:boostLc}}', 168, 214, 316, 300, 350, 320, True),
         ('coolant', 'coolant', 'COOLANT', '{{coolant}}', '{{u:temp}}', 136, 184, 408, 254, 444, 262, False),
         ('oil', 'oilcan', 'OIL', '{{oil}}', '{{u:temp}}', 142, 190, 501, 262, 535, 270, False),
         ('intake', 'intake', 'INTAKE', '{{intake}}', '{{u:temp}}', 160, 210, 592, 268, 626, 276, False),
     ]
     for key, ic, label, val, unit, ix, lx, ly, vx, vy, ux, cyan in rows:
+        tg = 'showBoost' if key == 'boost' else '!showBoost' if key == 'oilP' else None
         s = 46
         widgets.append({'id': key + '_i', 'type': 'icon', 'icon': ic, 'z': 5, 'x': ix - s // 2, 'y': int((ly + vy) / 2 + 2 - s / 2),
-                        'w': s, 'h': s, 'color': 'cool'})
-        text(key + '_l', lx, ly, 160, label, 'hx_lab', 'fg', 'left', rate=60000)
-        text(key + '_v', vx, vy, 110, val, 'hx_val', 'fg', 'right', rate=FAST if key == 'boost' else None, spacing=-3)
+                        'w': s, 'h': s, 'color': 'cool', 'toggle': tg})
+        text(key + '_l', lx, ly, 160, label, 'hx_lab', 'fg', 'left', rate=60000, toggle=tg)
+        text(key + '_v', vx, vy, 110, val, 'hx_val', 'fg', 'right', rate=FAST if key == 'boost' else None, spacing=-3, toggle=tg)
         if cyan:
-            text(key + '_u', ux, vy + 2, 60, unit, 'hx_uc', 'cool', 'left')
+            text(key + '_u', ux, vy + 2, 60, unit, 'hx_uc', 'cool', 'left', toggle=tg)
         else:
-            text(key + '_u', ux, vy + 4, 40, unit, 'hx_u', 'dim', 'left')
+            text(key + '_u', ux, vy + 4, 40, unit, 'hx_u', 'dim', 'left', toggle=tg)
 
     # the HV battery above boost (setting "vetroHv"): its panel a picture (car_top.js paintHexaPanel), not in the backdrop
     # shader (0.28.4 / 0.28.5 put it there and the cluster reset); its right edge on boost's line; its icon, label, charge
