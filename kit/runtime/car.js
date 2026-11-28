@@ -86,18 +86,25 @@ const SIGNALS = {
 /**
  * Learns the gearbox from rpm/speed ratios (one cluster per gear) so a gear
  * can be shown even when the car doesn't publish statusGearboxDrive.
+ * Each cluster is named by the gear the gearbox reported most while it was seen (when the car sends one): ranking the
+ * clusters by ratio alone counted every ratio of a slipping torque converter or a shift as a gear of its own and
+ * showed gears like 18 (Nov 28 2026). Without the gearbox's word a cluster's rank is used, never past 10.
  */
 class GearGuess {
     constructor() { this.cl = []; }
-    feed(rpm, kmh) {
+    feed(rpm, kmh, gear) {
         if (!(rpm > 1100 && kmh > 8)) return null;
         const k = rpm / kmh;
         let c = this.cl.find((x) => Math.abs(x.k - k) / x.k < 0.05);
-        if (!c) { if (this.cl.length > 24) this.cl.sort((a, b) => b.n - a.n).pop(); c = { k, n: 0 }; this.cl.push(c); }
+        if (!c) { if (this.cl.length > 24) this.cl.sort((a, b) => b.n - a.n).pop(); c = { k, n: 0, votes: {} }; this.cl.push(c); }
         c.n++; c.k += (k - c.k) / Math.min(c.n, 50);
+        if (gear >= 1 && gear <= 10) c.votes[gear] = (c.votes[gear] || 0) + 1;
+        if (c.n <= 30) return null;
+        const named = Object.keys(c.votes);
+        if (named.length) return Number(named.reduce((a, b) => (c.votes[b] > c.votes[a] ? b : a)));
         const gears = this.cl.filter((x) => x.n > 30).sort((a, b) => b.k - a.k);
-        const i = gears.findIndex((x) => Math.abs(x.k - k) / x.k < 0.05);
-        return i < 0 ? null : i + 1;
+        const i = gears.indexOf(c);
+        return i < 0 || i >= 10 ? null : i + 1;
     }
 }
 
@@ -121,7 +128,7 @@ class Car {
             this.counts[k] = (this.counts[k] || 0) + 1;      // readings per field, for an app's readings check
             // learned gear while driving; nothing at a standstill - the guess can't tell P, N or D
             // there, and "N" shown in park or in D was wrong
-            if (k === 'rpm' || k === 'speed') { const g = this.guess.feed(this.live.rpm, this.live.speed); if (g !== null || this.live.speed < 3) this.guessed = this.live.speed < 3 ? undefined : g; }
+            if (k === 'rpm' || k === 'speed') { const g = this.guess.feed(this.live.rpm, this.live.speed, this.live.gear); if (g !== null || this.live.speed < 3) this.guessed = this.live.speed < 3 ? undefined : g; }
             if (tick && !this.demoActive) this._emit(this.live, this.lastCar);
         };
         const watches = {};
