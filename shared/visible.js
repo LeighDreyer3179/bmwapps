@@ -17,7 +17,9 @@ const HOOD = [
     [1920, 240],
 ];
 /* BMW's black box over x 1406..1597, y 342..419 (Nov 5 2026 photos) is not checked any more (Nov 15 2026): BMW draws it only
- * while a theme covers its gear letter in the bottom strip, and every theme leaves that letter uncovered (genlib GEAR_WIN). */
+ * while a theme covers its gear letter in the bottom strip, and every theme leaves that letter uncovered (genlib GEAR_WIN).
+ * Since Nov 28 2026 the strip covers leave x 1214..1525 clear, BMW's whole gear and drive programme block on the M3 / M4
+ * (G80 / G82): covering part of it gave those cars black boxes (found by jsalicru/apps). */
 /** BMW's seat-belt warning light is drawn over us here: [x0, y0, x1, y1]. */
 const BELT = [587, 663, 626, 700];
 /** The part of the 800x480 HUD target seen through the windshield: BMW's own height-adjust frame (car photo Nov 7,

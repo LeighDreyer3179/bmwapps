@@ -12,7 +12,7 @@ Redraws the whole instrument cluster in a theme of your choice. Open **Cluster T
 
 ## Themes
 
-Every theme fills the cluster and shows its own clock, range and outside temperature along the bottom, in the theme's style. Only BMW's gear letter at the bottom right stays uncovered: when a theme covers it, BMW draws a black box over the theme (issue #5). Every theme shows the drive mode (Comfort, Sport and so on) next to the gear. On M cars and some others, like the G22 4 Series, BMW still draws two boxes; turn on Leave BMW's bottom strip clear and the theme ends just above BMW's strip, which then shows BMW's own clock, range and outside temperature.
+Every theme fills the cluster and shows its own clock, range and outside temperature along the bottom, in the theme's style. BMW's gear and drive programme block at the bottom right (x 1214 to 1525) stays uncovered: when a theme covers any of it, BMW draws black boxes over the theme (issue #5; the wider gap since 0.29.2 is the whole block on the M3 / M4, after jsalicru's fork). Every theme shows the drive mode (Comfort, Sport and so on) next to the gear. On M cars and some others, like the G22 4 Series, BMW still draws two boxes; turn on Leave BMW's bottom strip clear and the theme ends just above BMW's strip, which then shows BMW's own clock, range and outside temperature.
 
 ### Apex
 

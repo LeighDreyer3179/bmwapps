@@ -208,9 +208,9 @@ def build(fonts):
 
     # --- the strip: covered, nothing in it; BMW's gear letter left clear ------------------------------------------------
     widgets += [
-        {'id': 'strip_cover_l', 'type': 'fill', 'class': 'content', 'z': 0, 'x': 0, 'y': 660, 'w': 1380, 'h': 60,
+        {'id': 'strip_cover_l', 'type': 'fill', 'class': 'content', 'z': 0, 'x': 0, 'y': 660, 'w': 1214, 'h': 60,
          'color': 'bg', 'stripRow': 'l'},
-        {'id': 'strip_cover_r', 'type': 'fill', 'class': 'content', 'z': 0, 'x': 1460, 'y': 660, 'w': 460, 'h': 60,
+        {'id': 'strip_cover_r', 'type': 'fill', 'class': 'content', 'z': 0, 'x': 1525, 'y': 660, 'w': 395, 'h': 60,
          'color': 'bg', 'stripRow': 'r'},
     ]
     # connections (8 layers each): the right panel on 1, the left side on 2, the dial and the strip on 0

@@ -156,8 +156,8 @@ def build(cells):
     ]
     # --- the strip: outside temperature left, the clock right; BMW's gear letter left clear -------------------------
     widgets += [
-        {'id': 'strip_cover_l', 'type': 'fill', 'class': 'content', 'z': 0, 'x': 0, 'y': 660, 'w': 1380, 'h': 60, 'color': 'bg', 'stripRow': 'l'},
-        {'id': 'strip_cover_r', 'type': 'fill', 'class': 'content', 'z': 0, 'x': 1460, 'y': 660, 'w': 460, 'h': 60, 'color': 'bg', 'stripRow': 'r'},
+        {'id': 'strip_cover_l', 'type': 'fill', 'class': 'content', 'z': 0, 'x': 0, 'y': 660, 'w': 1214, 'h': 60, 'color': 'bg', 'stripRow': 'l'},
+        {'id': 'strip_cover_r', 'type': 'fill', 'class': 'content', 'z': 0, 'x': 1525, 'y': 660, 'w': 395, 'h': 60, 'color': 'bg', 'stripRow': 'r'},
         text('strip_out', 110, 672 - cells['ae_strip'] / 2.0, 120, cells['ae_strip'], '{{ambientN}}{{u:temp}}', 'ae_strip', 'fg', 'left', z=3, stripRow='l'),
         text('strip_time', 1640, 672 - cells['ae_strip'] / 2.0, 170, cells['ae_strip'], '{{time}} {{ampmLc}}', 'ae_strip', 'fg', 'right', z=3, stripRow='r'),
     ]
