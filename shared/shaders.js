@@ -1862,6 +1862,8 @@ void main() {
     if (r > R) c += vec3(0.9, 0.06, 0.05) * 0.5 * u_shift.y * exp(-(r - R) / 22.0);
     if (u_mapHole.z <= 0.0)   // no drop shadow while the map shows
     c *= 1.0 - 0.85 * (1.0 - smoothstep(R + 6.0, R + (u_bgStyle > 0.5 ? 60.0 : 50.0), length(d - vec2(0.0, 14.0))));
+    // the dial's own work only near it (0.29.3, after jsalicru's fork): its face, bezel, glow, sheen, band, marks and needle
+    if (r < R + 26.0) {
     c = put(c, mix(vec3(0.0), vec3(0.035, 0.036, 0.04), smoothstep(R * 0.3, R, r)), cov(r - R - 8.0));
     {   // the thin bezel: all round, or while the map shows only along the band (0 to the top of the scale)
         // a rounded metal ring lit from above (its crown brightest at the top), dark just inside and outside it
@@ -1921,6 +1923,7 @@ void main() {
         float relN = mod(degrees(atan(d.y, d.x)) - u_tachA.x + 720.0, 360.0) - u_tachA.y * u_tachA.w;
         float tail = smoothstep(-14.0, 0.0, relN) * step(relN, 0.0) * cov(-min(r - (R - B), R - r) - 4.0);
         c += vec3(1.0, 0.3, 0.22) * tail * 0.35;
+    }
     }
     // the line bars: track, red end zone, white fill to the value, a marker
     for (int i = 0; i < 8; i++) {
