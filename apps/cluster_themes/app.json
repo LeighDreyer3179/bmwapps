@@ -34,8 +34,7 @@
     "shift_cue.js",
     "smart_temps.js",
     "hud_holiday.js",
-    "garland.js",
-    "car_top.js"
+    "garland.js"
   ],
   "signals": {
     "de.bmw.infotainment.vehicle.CDS": {
