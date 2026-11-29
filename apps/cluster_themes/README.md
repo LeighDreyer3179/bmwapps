@@ -93,6 +93,19 @@ The GT3 layout is a race-style dash with shift lights. Its layout definition is 
 
 Each preview is generated renderer data (big and small RGBA images compressed for the app) and is loaded by the existing `shared/previews.js` gallery code. The preview files are part of the app package under `hud/previews/`; no separate image installation is required.
 
+## BMW Lamborghini Cluster (0.30.4)
+
+The new **BMW Lamborghini Cluster** layout is a Lamborghini-inspired interpretation of the supplied BMW M4 reference. It is selectable in the main Theme setting and in each drive-mode selector (Comfort, Sport and Eco Pro).
+
+- **Centre:** an 8,000 rpm live segmented rev arc, with blue, white, yellow, orange and red zones; the centre gear, live speed and speed unit sit below it.
+- **Left:** live boost, coolant temperature, oil temperature and intake temperature readouts.
+- **Right:** live engine power and torque percentages plus the vehicle range.
+- **Styling:** black carbon / honeycomb treatment, faceted panels with red outlines, blue readout bars, M4 Competition text and an M badge.
+- **Fonts:** reuses the existing Hexa bitmap fonts under `hud/fonts/hx_*.json`; no additional font atlas is needed.
+- **Preview:** `hud/previews/lambo.json` contains a scaled preview of the supplied design reference for the gallery.
+
+The 1920 × 720 layout reuses the existing `hfloor` and `hdash` renderer effects to keep GPU layer use within the established compositor budget. The final on-car appearance still needs checking on the target head unit.
+
 ## Starting with the car
 
 Since 0.22.0 the app starts by itself when the head unit powers up (autostart), without its page, and draws the cluster from then on; opening it from the apps menu shows the page over that same drawing. If the head unit starts a second copy when the page is opened, the older one stops drawing (data/running.json) so the cluster is drawn once.

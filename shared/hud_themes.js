@@ -150,6 +150,16 @@ const THEMES = {
     },
     // Hexa (layout hexa.json, tools/gen_hexa.py): a glass rev arc over a floor of lit hex tiles, cyan-framed glass gauges
     // either side; white type, cyan icons and units, a red gear.
+    lambo: {
+        name: 'BMW Lamborghini Cluster',
+        fg: [247, 249, 253, 255], dim: [170, 184, 201, 255], track: [28, 38, 53, 255], arc: [247, 249, 253, 255],
+        glow: 0.8, stripe: false,
+        bar: { low: [40, 174, 255], mid: [255, 191, 44], high: [246, 36, 35], midAt: 'shift' },
+        rev: { from: [40, 174, 255], to: [246, 36, 35] },
+        bg: [0, 0, 0, 255], panel: [0, 0, 0, 255], line: [238, 35, 36, 255], head: [247, 249, 253, 255],
+        ink: [10, 10, 12, 255], accent: [40, 174, 255, 255], well: [0, 0, 0, 255], faint: [95, 108, 125, 255],
+        hot: [246, 36, 35, 255], cool: [40, 174, 255, 255], amber: [255, 191, 44, 255], numRed: [246, 36, 35, 255],
+    },
     hexa: {
         name: 'Hexa',
         fg: [240, 244, 250, 255], dim: [225, 232, 242, 255], track: [44, 62, 88, 255], arc: [240, 244, 250, 255],
