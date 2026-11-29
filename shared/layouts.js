@@ -33,6 +33,8 @@ const TYPES = {
     vdash: ['tach', 'segs'],
     cdash: ['tach'],
     ldash: ['arc'],
+    hfloor: ['panels', 'arc'],
+    hdash: ['arc', 'ang'],
     mtach: ['side', 'y0', 'y8', 'ym', 'xm', 'kTop', 'kBot', 'wBot', 'wTop'],
     icon: ['icon'],
     swatch: [],
