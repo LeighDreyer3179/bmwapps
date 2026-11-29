@@ -75,6 +75,24 @@ A wide glass rev arc over a floor of raised hex tiles lit cyan, after a concept 
 
 All the type is Saira Italic. The layout is made by `tools/gen_hexa.py`; the floor and panels are one shader (hfloor), the arc another (hdash), each well under the size that reset the cluster.
 
+## Track, Sport and GT3 layouts (0.30.3)
+
+Three additional cluster layouts are included alongside the original themes. They are available in **Theme (when not by drive mode)** and in each drive-mode selector (**In Comfort**, **In Sport** and **In Eco Pro**). The same choices are shown in the Themes gallery on the app page.
+
+### Track
+
+The Track layout is a race-focused dash with amber section headers. Its layout definition is `hud/layouts/track.json`; its gallery preview is `hud/previews/track.json`.
+
+### Sport
+
+The Sport layout is a BMW Sport-inspired display with blue speed and red revs. Its layout definition is `hud/layouts/sport.json`; its gallery preview is `hud/previews/sport.json`. The layout's internal colour theme is `sportdash`; select it as **Sport** in the app settings.
+
+### GT3
+
+The GT3 layout is a race-style dash with shift lights. Its layout definition is `hud/layouts/gt3.json`; its gallery preview is `hud/previews/gt3.json`.
+
+Each preview is generated renderer data (big and small RGBA images compressed for the app) and is loaded by the existing `shared/previews.js` gallery code. The preview files are part of the app package under `hud/previews/`; no separate image installation is required.
+
 ## Starting with the car
 
 Since 0.22.0 the app starts by itself when the head unit powers up (autostart), without its page, and draws the cluster from then on; opening it from the apps menu shows the page over that same drawing. If the head unit starts a second copy when the page is opened, the older one stops drawing (data/running.json) so the cluster is drawn once.
