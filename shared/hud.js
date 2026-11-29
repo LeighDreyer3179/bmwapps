@@ -1128,6 +1128,7 @@ class HudApp {
     }
     /** The layout the driver picked for now, before anything that makes us step aside. */
     _chosenName() {
+        if (this.setting('hudLayout') === 'off') return 'off';
         if (this.setting('byMode') === true && this.driveMode && MODE_KEY[this.driveMode]) {
             const v = this.setting(MODE_KEY[this.driveMode]);
             if (v) return v;
@@ -2167,6 +2168,27 @@ class HudApp {
             c.uniform(ref, 'u_strip', w.strip);
             c.uniform(ref, 'u_topEnd', [w.topEnd]);
             c.uniform(ref, 'u_road', w.road ? [w.road[0], w.road[1], 0, 1] : [0, 1, 0, 0]);
+        } else if (w.type === 'hdash') {
+            const rpm = this._raw('rpm'), max = (w.ang[2] || 8) * 1000;
+            const rv = isNum(rpm) ? Math.round(Math.min(1, Math.max(0, rpm / max)) * 2000) / 2000 : 0;
+            const sp = this._shift();
+            const shift = sp && sp.now ? 1 : 0;
+            const key = rv + '|' + shift;
+            if (!force && key === x.last) return;
+            x.last = key;
+            x.c.uniform(x.ref, 'u_rev', [0, 0, 0, rv]);
+            x.c.uniform(x.ref, 'u_shift', [shift, this.flash ? 1 : 0]);
+        } else if (w.type === 'hfloor') {
+            // Hexa: the power and torque bars (% of the engine's peaks), the fuel bar, each panel's warning
+            const q = (v) => Math.round(Math.min(1, Math.max(0, v)) * 200) / 200;
+            const pw = this._raw('powerPct'), tq = this._raw('torquePct'), fuel = this._raw('fuel');
+            const bars = [isNum(pw) ? q(pw / 100) : 0, isNum(tq) ? q(tq / 100) : 0, isNum(fuel) ? q(fuel) : 0, 0];
+            const warn = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => this._hexaWarn((w.warn || [])[i]));
+            const key = bars.concat(warn).join('|');
+            if (!force && key === x.last) return;
+            x.last = key;
+            x.c.uniform(x.ref, 'u_bars', bars);
+            x.c.uniform(x.ref, 'u_warn', warn, { type: 'float' });
         } else if (w.type === 'mview') {
             // the left scale's line: points (layer px) and the arc length at each (the shader mirrors it for the right)
             const pts = [], cum = [];
@@ -2226,6 +2248,39 @@ class HudApp {
             x.prog = pr ? [pr[0] - w.x, pr[1] - w.y, pr[2]] : [0, 0, 0];
             c.uniform(ref, 'u_hole', this._hole(w));
             c.uniform(ref, 'u_holeC', [isNum(w.holeCut) ? w.holeCut : 40]);
+        } else if (w.type === 'hfloor') {
+            // Hexa's backdrop (tools/gen_hexa.py): "panels" (up to 8 gauge panels, up to 6 corners each), "barAt" (the power
+            // and torque tick bars [left x, middle y, ticks], the fuel bar [x, y, w, h]), "arc" [the rev arc's centre x, y,
+            // its inner radius, the well's foot y]; "warn" per panel (_hexaWarn); target px
+            c.uniform(ref, 'u_size', [w.w, w.h]);
+            const pv = [];
+            for (let i = 0; i < 8; i++) {
+                const P = (w.panels || [])[i];
+                for (let j = 0; j < 6; j++) {
+                    if (!P) { pv.push(-1, -1); continue; }
+                    const v = P[Math.min(j, P.length - 1)];
+                    pv.push(v[0] - w.x, v[1] - w.y);
+                }
+            }
+            c.uniform(ref, 'u_pv', pv, { type: 'vec4' });
+            c.uniform(ref, 'u_warn', [0, 0, 0, 0, 0, 0, 0, 0], { type: 'float' });
+            const ba = [];
+            (w.barAt || []).slice(0, 3).forEach((b, i) => ba.push(b[0] - w.x, b[1] - w.y, b[2], i === 2 ? b[3] : 0));
+            while (ba.length < 12) ba.push(-999, -999, 0, 0);
+            c.uniform(ref, 'u_barAt', ba, { type: 'vec4' });
+            c.uniform(ref, 'u_bars', [0, 0, 0, 0]);
+            const Ar = w.arc;
+            c.uniform(ref, 'u_arc', [Ar[0] - w.x, Ar[1] - w.y, Ar[2], Ar[3] - w.y]);
+            c.uniform(ref, 'u_hole', this._hole(w));
+        } else if (w.type === 'hdash') {
+            // Hexa's rev arc (tools/gen_hexa.py): "arc" [centre x, y, outer radius, band width], "ang" [the 0 end's angle, the
+            // scale's end's angle (deg, counter-clockwise from 3 o'clock), thousands over that, thousands drawn]; target px
+            const Ar = w.arc;
+            c.uniform(ref, 'u_size', [w.w, w.h]);
+            c.uniform(ref, 'u_arc', [Ar[0] - w.x, Ar[1] - w.y, Ar[2], Ar[3]]);
+            c.uniform(ref, 'u_ang', w.ang);
+            c.uniform(ref, 'u_rev', [0, 0, 0, 0]);
+            c.uniform(ref, 'u_shift', [0, 0]);
         } else if (w.type === 'ldash') {
             // Veloce (tools/gen_veloce.py): "arc" [cx, cy, rx, ry, start deg, sweep deg, blocks, thousands, band fraction],
             // "red" rpm (red from), "band" [x, y, w, h], "minis" (up to 4: {x, y, w, signal, min, max, red}); target px
