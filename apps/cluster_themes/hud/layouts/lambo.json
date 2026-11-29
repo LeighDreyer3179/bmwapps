@@ -774,7 +774,7 @@
       "y": 651,
       "w": 170,
       "h": 34,
-      "text": "{{clock}}",
+      "text": "{{time}}",
       "font": "hx_speed",
       "color": "fg",
       "align": "center",
