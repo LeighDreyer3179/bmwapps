@@ -20,6 +20,7 @@
     "sun.js",
     "cluster_render_client.js",
     "calibration.js",
+    "car_top.js",
     "visible.js",
     "page.js",
     "waze.js",
