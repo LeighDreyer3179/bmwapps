@@ -3,7 +3,7 @@
   "name": "BMW Lamborghini Cluster",
   "theme": "lambo",
   "mapLive": false,
-  "_about": "Lamborghini-inspired BMW M cluster layout based on the supplied reference. Uses the live Hexa rev arc and a dedicated Lamborghini theme palette, with a carbon/honeycomb backdrop, angular side panels, BMW M styling and live vehicle readouts.",
+  "_about": "Lamborghini-inspired BMW M4 digital cluster. Hexa live tach arc with blue-to-yellow-to-red shift zones, central live gear and speed, four left-side telemetry panels, three right-side power/torque/range panels, red angular panel outlines, blue progress strips, honeycomb floor, M4 Competition badge and M footer.",
   "widgets": [
     {
       "id": "floor",
@@ -18,146 +18,128 @@
       "panels": [
         [
           [
-            80,
-            135
+            88,
+            132
           ],
           [
-            440,
-            135
+            442,
+            132
           ],
           [
-            420,
-            205
+            414,
+            235
           ],
           [
-            65,
-            205
+            64,
+            235
           ]
         ],
         [
           [
-            54,
-            220
+            64,
+            250
           ],
           [
-            397,
-            220
+            385,
+            250
           ],
           [
-            418,
-            305
+            410,
+            356
           ],
           [
-            38,
-            305
+            42,
+            356
           ]
         ],
         [
           [
-            36,
-            320
+            42,
+            372
           ],
           [
-            408,
-            320
+            402,
+            372
           ],
           [
-            438,
-            405
+            434,
+            485
           ],
           [
-            24,
-            405
+            28,
+            485
           ]
         ],
         [
           [
-            52,
-            420
+            55,
+            500
           ],
           [
-            449,
-            420
+            448,
+            500
           ],
           [
             470,
-            520
+            620
           ],
           [
-            40,
-            520
+            48,
+            620
           ]
         ],
         [
           [
             1480,
-            135
+            132
           ],
           [
             1840,
-            135
+            132
           ],
           [
             1890,
-            205
+            235
           ],
           [
-            1500,
-            205
+            1505,
+            235
           ]
         ],
         [
           [
             1500,
-            220
+            250
           ],
           [
             1865,
-            220
+            250
           ],
           [
             1900,
-            305
+            356
           ],
           [
             1490,
-            305
+            356
           ]
         ],
         [
-          [
-            1490,
-            320
-          ],
-          [
-            1876,
-            320
-          ],
-          [
-            1900,
-            420
-          ],
-          [
-            1478,
-            420
-          ]
-        ],
-        [
-          [
-            1500,
-            430
-          ],
-          [
-            1850,
-            430
-          ],
-          [
-            1810,
-            525
-          ],
           [
             1480,
-            525
+            372
+          ],
+          [
+            1875,
+            372
+          ],
+          [
+            1900,
+            510
+          ],
+          [
+            1470,
+            510
           ]
         ]
       ],
@@ -180,7 +162,6 @@
         },
         null,
         null,
-        null,
         {
           "signal": "fuel",
           "amber": 0.12,
@@ -190,20 +171,28 @@
       ],
       "barAt": [
         [
-          100,
-          203,
-          18
+          98,
+          220,
+          150,
+          12
         ],
         [
-          100,
-          302,
-          18
+          80,
+          340,
+          130,
+          12
         ],
         [
-          1518,
-          408,
-          290,
-          14
+          75,
+          470,
+          145,
+          12
+        ],
+        [
+          88,
+          605,
+          130,
+          12
         ]
       ],
       "arc": [
@@ -218,10 +207,10 @@
       "type": "hdash",
       "class": "content",
       "z": 1,
-      "x": 240,
-      "y": 95,
-      "w": 1440,
-      "h": 440,
+      "x": 230,
+      "y": 40,
+      "w": 1460,
+      "h": 480,
       "conn": 0,
       "arc": [
         960,
@@ -237,25 +226,11 @@
       ]
     },
     {
-      "id": "n0",
-      "type": "text",
-      "z": 5,
-      "x": 452,
-      "y": 485,
-      "w": 64,
-      "h": 39,
-      "text": "0",
-      "font": "hx_num",
-      "color": "fg",
-      "align": "center",
-      "rate": 60000
-    },
-    {
       "id": "n1",
       "type": "text",
       "z": 5,
-      "x": 536,
-      "y": 390,
+      "x": 450,
+      "y": 385,
       "w": 64,
       "h": 39,
       "text": "1",
@@ -268,8 +243,8 @@
       "id": "n2",
       "type": "text",
       "z": 5,
-      "x": 639,
-      "y": 316,
+      "x": 550,
+      "y": 300,
       "w": 64,
       "h": 39,
       "text": "2",
@@ -282,8 +257,8 @@
       "id": "n3",
       "type": "text",
       "z": 5,
-      "x": 756,
-      "y": 265,
+      "x": 670,
+      "y": 220,
       "w": 64,
       "h": 39,
       "text": "3",
@@ -296,8 +271,8 @@
       "id": "n4",
       "type": "text",
       "z": 5,
-      "x": 880,
-      "y": 241,
+      "x": 810,
+      "y": 155,
       "w": 64,
       "h": 39,
       "text": "4",
@@ -310,8 +285,8 @@
       "id": "n5",
       "type": "text",
       "z": 5,
-      "x": 1007,
-      "y": 245,
+      "x": 965,
+      "y": 145,
       "w": 64,
       "h": 39,
       "text": "5",
@@ -324,8 +299,8 @@
       "id": "n6",
       "type": "text",
       "z": 5,
-      "x": 1130,
-      "y": 276,
+      "x": 1120,
+      "y": 180,
       "w": 64,
       "h": 39,
       "text": "6",
@@ -338,8 +313,8 @@
       "id": "n7",
       "type": "text",
       "z": 5,
-      "x": 1244,
-      "y": 332,
+      "x": 1280,
+      "y": 245,
       "w": 64,
       "h": 39,
       "text": "7",
@@ -352,8 +327,8 @@
       "id": "n8",
       "type": "text",
       "z": 5,
-      "x": 1343,
-      "y": 412,
+      "x": 1400,
+      "y": 330,
       "w": 64,
       "h": 39,
       "text": "8",
@@ -367,9 +342,9 @@
       "type": "text",
       "z": 5,
       "x": 835,
-      "y": 245,
+      "y": 240,
       "w": 250,
-      "h": 132,
+      "h": 150,
       "text": "{{gearnum}}",
       "font": "hx_gear",
       "color": "hot",
@@ -381,8 +356,8 @@
       "id": "prog",
       "type": "text",
       "z": 5,
-      "x": 1070,
-      "y": 267,
+      "x": 1085,
+      "y": 270,
       "w": 42,
       "h": 29,
       "text": "{{progAM}}",
@@ -395,10 +370,10 @@
       "id": "speed",
       "type": "text",
       "z": 5,
-      "x": 822,
+      "x": 820,
       "y": 445,
       "w": 300,
-      "h": 78,
+      "h": 82,
       "text": "{{speed}}",
       "font": "hx_speed",
       "color": "fg",
@@ -426,12 +401,12 @@
       "type": "text",
       "z": 5,
       "x": 850,
-      "y": 142,
+      "y": 185,
       "w": 220,
-      "h": 21,
+      "h": 24,
       "text": "RPM x 1000",
       "font": "hx_rpm",
-      "color": "dim",
+      "color": "fg",
       "align": "center",
       "rate": 60000
     },
@@ -440,8 +415,8 @@
       "type": "icon",
       "icon": "turbo",
       "z": 5,
-      "x": 330,
-      "y": 155,
+      "x": 335,
+      "y": 160,
       "w": 42,
       "h": 42,
       "color": "cool",
@@ -452,10 +427,10 @@
       "id": "boost_l",
       "type": "text",
       "z": 5,
-      "x": 84,
-      "y": 140,
+      "x": 88,
+      "y": 145,
       "w": 180,
-      "h": 24,
+      "h": 25,
       "text": "BOOST",
       "font": "hx_lab",
       "color": "fg",
@@ -468,10 +443,10 @@
       "id": "boost_v",
       "type": "text",
       "z": 5,
-      "x": 84,
-      "y": 174,
+      "x": 88,
+      "y": 180,
       "w": 130,
-      "h": 28,
+      "h": 32,
       "text": "{{boost}}",
       "font": "hx_val",
       "color": "fg",
@@ -485,9 +460,9 @@
       "id": "boost_u",
       "type": "text",
       "z": 5,
-      "x": 218,
-      "y": 177,
-      "w": 70,
+      "x": 220,
+      "y": 183,
+      "w": 75,
       "h": 24,
       "text": "{{u:boostLc}}",
       "font": "hx_uc",
@@ -502,8 +477,8 @@
       "type": "icon",
       "icon": "coolant",
       "z": 5,
-      "x": 335,
-      "y": 252,
+      "x": 330,
+      "y": 270,
       "w": 42,
       "h": 42,
       "color": "cool",
@@ -514,10 +489,10 @@
       "id": "coolant_l",
       "type": "text",
       "z": 5,
-      "x": 70,
-      "y": 237,
+      "x": 75,
+      "y": 265,
       "w": 190,
-      "h": 24,
+      "h": 25,
       "text": "COOLANT",
       "font": "hx_lab",
       "color": "fg",
@@ -529,10 +504,10 @@
       "id": "coolant_v",
       "type": "text",
       "z": 5,
-      "x": 70,
-      "y": 272,
+      "x": 75,
+      "y": 300,
       "w": 125,
-      "h": 28,
+      "h": 32,
       "text": "{{coolant}}",
       "font": "hx_val",
       "color": "fg",
@@ -544,10 +519,10 @@
       "id": "coolant_u",
       "type": "text",
       "z": 5,
-      "x": 199,
-      "y": 275,
-      "w": 50,
-      "h": 22,
+      "x": 205,
+      "y": 304,
+      "w": 55,
+      "h": 24,
       "text": "{{u:temp}}",
       "font": "hx_u",
       "color": "dim",
@@ -560,8 +535,8 @@
       "type": "icon",
       "icon": "oilcan",
       "z": 5,
-      "x": 338,
-      "y": 350,
+      "x": 345,
+      "y": 390,
       "w": 42,
       "h": 42,
       "color": "cool",
@@ -573,10 +548,10 @@
       "type": "text",
       "z": 5,
       "x": 70,
-      "y": 337,
-      "w": 190,
-      "h": 24,
-      "text": "OIL",
+      "y": 385,
+      "w": 200,
+      "h": 25,
+      "text": "OIL TEMP",
       "font": "hx_lab",
       "color": "fg",
       "align": "left",
@@ -588,9 +563,9 @@
       "type": "text",
       "z": 5,
       "x": 70,
-      "y": 371,
+      "y": 420,
       "w": 125,
-      "h": 28,
+      "h": 32,
       "text": "{{oil}}",
       "font": "hx_val",
       "color": "fg",
@@ -602,10 +577,10 @@
       "id": "oil_u",
       "type": "text",
       "z": 5,
-      "x": 199,
-      "y": 374,
-      "w": 50,
-      "h": 22,
+      "x": 200,
+      "y": 424,
+      "w": 55,
+      "h": 24,
       "text": "{{u:temp}}",
       "font": "hx_u",
       "color": "dim",
@@ -618,8 +593,8 @@
       "type": "icon",
       "icon": "intake",
       "z": 5,
-      "x": 345,
-      "y": 448,
+      "x": 350,
+      "y": 520,
       "w": 42,
       "h": 42,
       "color": "cool",
@@ -631,9 +606,9 @@
       "type": "text",
       "z": 5,
       "x": 85,
-      "y": 435,
+      "y": 515,
       "w": 190,
-      "h": 24,
+      "h": 25,
       "text": "INTAKE",
       "font": "hx_lab",
       "color": "fg",
@@ -646,9 +621,9 @@
       "type": "text",
       "z": 5,
       "x": 85,
-      "y": 469,
+      "y": 550,
       "w": 125,
-      "h": 28,
+      "h": 32,
       "text": "{{intake}}",
       "font": "hx_val",
       "color": "fg",
@@ -660,10 +635,10 @@
       "id": "intake_u",
       "type": "text",
       "z": 5,
-      "x": 214,
-      "y": 472,
-      "w": 50,
-      "h": 22,
+      "x": 215,
+      "y": 554,
+      "w": 55,
+      "h": 24,
       "text": "{{u:temp}}",
       "font": "hx_u",
       "color": "dim",
@@ -675,10 +650,10 @@
       "id": "power_l",
       "type": "text",
       "z": 5,
-      "x": 1622,
-      "y": 380,
-      "w": 160,
-      "h": 22,
+      "x": 1720,
+      "y": 150,
+      "w": 150,
+      "h": 25,
       "text": "POWER",
       "font": "hx_lab",
       "color": "fg",
@@ -690,14 +665,14 @@
       "id": "power_v",
       "type": "text",
       "z": 5,
-      "x": 1574,
-      "y": 414,
-      "w": 110,
-      "h": 25,
+      "x": 1740,
+      "y": 188,
+      "w": 100,
+      "h": 34,
       "text": "{{power}}",
       "font": "hx_val",
       "color": "fg",
-      "align": "right",
+      "align": "left",
       "spacing": -3,
       "conn": 1
     },
@@ -705,10 +680,10 @@
       "id": "power_u",
       "type": "text",
       "z": 5,
-      "x": 1692,
-      "y": 419,
-      "w": 70,
-      "h": 22,
+      "x": 1840,
+      "y": 195,
+      "w": 65,
+      "h": 24,
       "text": "{{u:powerLc}}",
       "font": "hx_u",
       "color": "dim",
@@ -720,10 +695,10 @@
       "id": "torque_l",
       "type": "text",
       "z": 5,
-      "x": 1604,
-      "y": 466,
+      "x": 1710,
+      "y": 270,
       "w": 160,
-      "h": 22,
+      "h": 25,
       "text": "TORQUE",
       "font": "hx_lab",
       "color": "fg",
@@ -735,14 +710,14 @@
       "id": "torque_v",
       "type": "text",
       "z": 5,
-      "x": 1556,
-      "y": 500,
-      "w": 110,
-      "h": 25,
+      "x": 1740,
+      "y": 308,
+      "w": 100,
+      "h": 34,
       "text": "{{torque}}",
       "font": "hx_val",
       "color": "fg",
-      "align": "right",
+      "align": "left",
       "spacing": -3,
       "conn": 1
     },
@@ -750,10 +725,10 @@
       "id": "torque_u",
       "type": "text",
       "z": 5,
-      "x": 1674,
-      "y": 505,
-      "w": 70,
-      "h": 22,
+      "x": 1840,
+      "y": 315,
+      "w": 65,
+      "h": 24,
       "text": "{{u:torque}}",
       "font": "hx_u",
       "color": "dim",
@@ -762,184 +737,13 @@
       "rate": 2000
     },
     {
-      "id": "power_label",
-      "type": "text",
-      "z": 5,
-      "x": 1720,
-      "y": 158,
-      "w": 150,
-      "h": 24,
-      "text": "POWER",
-      "font": "hx_lab",
-      "color": "fg",
-      "align": "left",
-      "rate": 2000,
-      "conn": 1
-    },
-    {
-      "id": "power_value",
-      "type": "text",
-      "z": 5,
-      "x": 1740,
-      "y": 192,
-      "w": 100,
-      "h": 32,
-      "text": "{{power}}",
-      "font": "hx_val",
-      "color": "fg",
-      "align": "left",
-      "rate": 2000,
-      "conn": 1
-    },
-    {
-      "id": "power_unit",
-      "type": "text",
-      "z": 5,
-      "x": 1840,
-      "y": 198,
-      "w": 45,
-      "h": 22,
-      "text": "%",
-      "font": "hx_u",
-      "color": "dim",
-      "align": "left",
-      "rate": 2000,
-      "conn": 1
-    },
-    {
-      "id": "torque_label",
-      "type": "text",
-      "z": 5,
-      "x": 1710,
-      "y": 255,
-      "w": 160,
-      "h": 24,
-      "text": "TORQUE",
-      "font": "hx_lab",
-      "color": "fg",
-      "align": "left",
-      "rate": 2000,
-      "conn": 1
-    },
-    {
-      "id": "torque_value",
-      "type": "text",
-      "z": 5,
-      "x": 1740,
-      "y": 290,
-      "w": 100,
-      "h": 32,
-      "text": "{{torque}}",
-      "font": "hx_val",
-      "color": "fg",
-      "align": "left",
-      "rate": 2000,
-      "conn": 1
-    },
-    {
-      "id": "torque_unit",
-      "type": "text",
-      "z": 5,
-      "x": 1840,
-      "y": 296,
-      "w": 45,
-      "h": 22,
-      "text": "%",
-      "font": "hx_u",
-      "color": "dim",
-      "align": "left",
-      "rate": 2000,
-      "conn": 1
-    },
-    {
-      "id": "range_label",
-      "type": "text",
-      "z": 5,
-      "x": 1670,
-      "y": 353,
-      "w": 160,
-      "h": 24,
-      "text": "RANGE",
-      "font": "hx_lab",
-      "color": "fg",
-      "align": "left",
-      "rate": 2000,
-      "conn": 1
-    },
-    {
-      "id": "range_value",
-      "type": "text",
-      "z": 5,
-      "x": 1718,
-      "y": 390,
-      "w": 105,
-      "h": 32,
-      "text": "{{range}}",
-      "font": "hx_val",
-      "color": "fg",
-      "align": "left",
-      "rate": 2000,
-      "conn": 1
-    },
-    {
-      "id": "range_unit",
-      "type": "text",
-      "z": 5,
-      "x": 1828,
-      "y": 397,
-      "w": 60,
-      "h": 22,
-      "text": "{{u:distLc}}",
-      "font": "hx_u",
-      "color": "dim",
-      "align": "left",
-      "rate": 2000,
-      "conn": 1
-    },
-    {
-      "id": "power_icon",
-      "type": "icon",
-      "z": 5,
-      "x": 1618,
-      "y": 172,
-      "w": 48,
-      "h": 48,
-      "icon": "intake",
-      "color": "amber",
-      "conn": 1
-    },
-    {
-      "id": "torque_icon",
-      "type": "icon",
-      "z": 5,
-      "x": 1618,
-      "y": 268,
-      "w": 48,
-      "h": 48,
-      "icon": "gauge",
-      "color": "hot",
-      "conn": 1
-    },
-    {
-      "id": "range_icon",
-      "type": "icon",
-      "z": 5,
-      "x": 1618,
-      "y": 365,
-      "w": 44,
-      "h": 44,
-      "icon": "fuel",
-      "color": "fg",
-      "conn": 1
-    },
-    {
       "id": "model_badge",
       "type": "text",
       "z": 5,
-      "x": 1400,
-      "y": 520,
-      "w": 370,
-      "h": 28,
+      "x": 1380,
+      "y": 550,
+      "w": 390,
+      "h": 34,
       "text": "M4 COMPETITION",
       "font": "hx_lab",
       "color": "fg",
@@ -991,6 +795,87 @@
       "align": "right",
       "rate": 2000,
       "conn": 0
+    },
+    {
+      "id": "power_i",
+      "type": "icon",
+      "icon": "turbo",
+      "z": 5,
+      "x": 1615,
+      "y": 165,
+      "w": 46,
+      "h": 46,
+      "color": "amber",
+      "conn": 1
+    },
+    {
+      "id": "torque_i",
+      "type": "icon",
+      "icon": "gauge",
+      "z": 5,
+      "x": 1615,
+      "y": 285,
+      "w": 46,
+      "h": 46,
+      "color": "hot",
+      "conn": 1
+    },
+    {
+      "id": "range_i",
+      "type": "icon",
+      "icon": "fuel",
+      "z": 5,
+      "x": 1615,
+      "y": 405,
+      "w": 46,
+      "h": 46,
+      "color": "fg",
+      "conn": 1
+    },
+    {
+      "id": "range_l",
+      "type": "text",
+      "z": 5,
+      "x": 1710,
+      "y": 400,
+      "w": 150,
+      "h": 25,
+      "text": "RANGE",
+      "font": "hx_lab",
+      "color": "fg",
+      "align": "left",
+      "rate": 2000,
+      "conn": 1
+    },
+    {
+      "id": "range_v",
+      "type": "text",
+      "z": 5,
+      "x": 1740,
+      "y": 438,
+      "w": 105,
+      "h": 34,
+      "text": "{{range}}",
+      "font": "hx_val",
+      "color": "fg",
+      "align": "left",
+      "rate": 2000,
+      "conn": 1
+    },
+    {
+      "id": "range_u",
+      "type": "text",
+      "z": 5,
+      "x": 1845,
+      "y": 445,
+      "w": 60,
+      "h": 24,
+      "text": "{{u:distLc}}",
+      "font": "hx_u",
+      "color": "dim",
+      "align": "left",
+      "rate": 2000,
+      "conn": 1
     }
   ]
 }
