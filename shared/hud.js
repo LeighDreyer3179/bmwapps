@@ -2172,12 +2172,14 @@ class HudApp {
             const rpm = this._raw('rpm'), max = (w.ang[2] || 8) * 1000;
             const rv = isNum(rpm) ? Math.round(Math.min(1, Math.max(0, rpm / max)) * 2000) / 2000 : 0;
             const sp = this._shift();
-            const shift = sp && sp.now ? 1 : 0;
-            const key = rv + '|' + shift;
+            const shiftAt = sp && isNum(sp.rpm) ? sp.rpm : max;
+            const count = isNum(rpm) ? Math.min(1, Math.max(0, (rpm - Math.max(0, shiftAt - 1000)) / Math.max(1, shiftAt - Math.max(0, shiftAt - 1000)))) : 0;
+            const flashing = sp && sp.now ? 1 : 0;
+            const key = rv + '|' + count.toFixed(3) + '|' + flashing + '|' + (this.flash ? 1 : 0);
             if (!force && key === x.last) return;
             x.last = key;
             x.c.uniform(x.ref, 'u_rev', [0, 0, 0, rv]);
-            x.c.uniform(x.ref, 'u_shift', [shift, this.flash ? 1 : 0]);
+            x.c.uniform(x.ref, 'u_shift', [count, flashing || (this.flash ? 1 : 0)]);
         } else if (w.type === 'hfloor') {
             // Hexa: the power and torque bars (% of the engine's peaks), the fuel bar, each panel's warning
             const q = (v) => Math.round(Math.min(1, Math.max(0, v)) * 200) / 200;
